@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Geist Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", Menlo, Consolas, monospace;
+  color-scheme: only light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f5f7fb;
+  color: #0b0d16;
+  min-height: 100vh;
+  overscroll-behavior: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  border-color: hsl(220 13% 91%);
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-[22px] border border-white/60 bg-white/90 shadow-subtle backdrop-blur;
+  }
+}
+
+@layer utilities {
+  .fade-divider {
+    position: relative;
+  }
+
+  .fade-divider::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -16px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(15, 23, 42, 0.12),
+      transparent
+    );
+  }
+}
